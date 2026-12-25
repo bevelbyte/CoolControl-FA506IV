@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>CoolControl</AssemblyName>
+    <RootNamespace>CoolControl</RootNamespace>
+    <Version>2.0.0</Version>
+    <StartupObject>CoolControl.Program</StartupObject>
+    <ApplicationManifest>CoolControl.manifest</ApplicationManifest>
+    <ApplicationIcon>CoolControl.ico</ApplicationIcon>
+    <Description>CoolControl — performance control ONLY for ASUS TUF A15 FA506IV (4800H + RTX 2060, BIOS .320)</Description>
+  </PropertyGroup>
+
+  <!-- The same ico embedded as a WPF resource: MainWindow
+       Icon="pack://application:,,,/CoolControl.ico" so the window and the
+       taskbar show the application identity, not the generic default. -->
+  <ItemGroup>
+    <Resource Include="CoolControl.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="LibreHardwareMonitorLib">
+      <HintPath>..\libs\lhm\lib\net8.0\LibreHardwareMonitorLib.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <!-- The official PawnIO.Modules 0.1.6 AMDFamily17 module (a Pawn script for
+       the user-installed PawnIO driver, NOT a kernel driver binary). Embedded
+       under LHM 0.9.6's own logical resource name so the verbatim-ported
+       PawnIo/AmdFamily17 code finds it. Hash-pinned by gate G34:
+       sha256 099dc01d6db97ea997fec4a461e191cc64b9d7ce47c9d2153c451c56c2adcf50 -->
+  <ItemGroup>
+    <EmbeddedResource Include="Core\PawnIo\AMDFamily17.bin" LogicalName="LibreHardwareMonitor.Resources.PawnIo.AMDFamily17.bin" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="9.0.0" />
+  </ItemGroup>
+
+</Project>

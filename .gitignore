@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+*.user
+build-out/
+build-obj/
+.unlazy/
+.unlazy-hook-state.json
+.freebuff/
+.claude/settings.local.json
+backup_audit/
+coolrun-v2/
